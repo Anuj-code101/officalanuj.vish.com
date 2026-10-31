@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "profile": {
+      "title": "Profile",
+      "description": "Portfolio owner profile, biography, contact information, and website settings",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "description": "Full display name of the developer",
+          "maxLength": 100
+        },
+        "headline": {
+          "type": "string",
+          "description": "Professional tagline or subtitle",
+          "maxLength": 150
+        },
+        "bio": {
+          "type": "string",
+          "description": "About me bio introduction",
+          "maxLength": 2000
+        },
+        "educationDegree": {
+          "type": "string",
+          "description": "Academic degree or course name",
+          "maxLength": 120
+        },
+        "educationStatus": {
+          "type": "string",
+          "description": "Status of the education (e.g. Currently Pursuing)",
+          "maxLength": 80
+        },
+        "experienceAi": {
+          "type": "string",
+          "description": "Experience in AI tools",
+          "maxLength": 120
+        },
+        "experienceComputer": {
+          "type": "string",
+          "description": "Experience in computer applications and tech",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number",
+          "maxLength": 25
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email address",
+          "maxLength": 100
+        },
+        "whatsapp": {
+          "type": "string",
+          "description": "WhatsApp contact number",
+          "maxLength": 25
+        },
+        "instagram": {
+          "type": "string",
+          "description": "Instagram handle or link",
+          "maxLength": 100
+        },
+        "linkedin": {
+          "type": "string",
+          "description": "LinkedIn profile link",
+          "maxLength": 250
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Profile picture URL",
+          "maxLength": 500
+        },
+        "websiteTitle": {
+          "type": "string",
+          "description": "Website title",
+          "maxLength": 100
+        },
+        "seoDescription": {
+          "type": "string",
+          "description": "SEO meta description",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp when profile was last updated"
+        }
+      },
+      "required": ["fullName", "headline", "bio", "email"]
+    },
+    "project": {
+      "title": "Project",
+      "description": "Portfolio featured or showcase web project",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Project title",
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "description": "Project description",
+          "maxLength": 1000
+        },
+        "liveUrl": {
+          "type": "string",
+          "description": "Live website URL",
+          "maxLength": 500
+        },
+        "githubUrl": {
+          "type": "string",
+          "description": "Source code repository URL",
+          "maxLength": 500
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Project banner or preview screenshot URL",
+          "maxLength": 500
+        },
+        "tags": {
+          "type": "string",
+          "description": "Comma-separated project tags or category",
+          "maxLength": 200
+        },
+        "isUpcoming": {
+          "type": "boolean",
+          "description": "Whether project is currently coming soon"
+        },
+        "order": {
+          "type": "number",
+          "description": "Display order index"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": ["title", "description"]
+    },
+    "skill": {
+      "title": "Skill",
+      "description": "Technical or digital skill item",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Skill name",
+          "maxLength": 60
+        },
+        "category": {
+          "type": "string",
+          "description": "Skill category (Frontend, Language, AI Tools, Fundamentals)",
+          "maxLength": 60
+        },
+        "icon": {
+          "type": "string",
+          "description": "Lucide icon identifier name",
+          "maxLength": 40
+        },
+        "order": {
+          "type": "number",
+          "description": "Display order index"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        }
+      },
+      "required": ["name", "category"]
+    },
+    "message": {
+      "title": "ContactMessage",
+      "description": "Contact form submission from portfolio visitors",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Sender full name",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Sender email address",
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "description": "Optional sender phone number",
+          "maxLength": 30
+        },
+        "subject": {
+          "type": "string",
+          "description": "Message subject",
+          "maxLength": 150
+        },
+        "message": {
+          "type": "string",
+          "description": "Message body",
+          "maxLength": 2000
+        },
+        "read": {
+          "type": "boolean",
+          "description": "Flag indicating if message has been read by admin"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Submission timestamp"
+        }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "admin": {
+      "title": "Admin",
+      "description": "Administrator account role verification document",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Admin email address",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "description": "Role of the user, typically 'admin'",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when admin role was granted"
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/profiles/{profileId}": {
+      "schema": "profile",
+      "description": "General portfolio profile and settings"
+    },
+    "/projects/{projectId}": {
+      "schema": "project",
+      "description": "Showcase portfolio projects"
+    },
+    "/skills/{skillId}": {
+      "schema": "skill",
+      "description": "Developer skills and tech stack items"
+    },
+    "/messages/{messageId}": {
+      "schema": "message",
+      "description": "Public inquiries and messages sent via the contact form"
+    },
+    "/admins/{adminId}": {
+      "schema": "admin",
+      "description": "Authorized admin users who can manage portfolio content and messages"
+    }
+  }
+}

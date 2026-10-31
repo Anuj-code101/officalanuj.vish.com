@@ -1,0 +1,84 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'anujgs2020@gmail.com'
+      );
+    }
+
+    function isValidProfile(data) {
+      return data.fullName is string && data.fullName.size() <= 100 &&
+             data.headline is string && data.headline.size() <= 150 &&
+             data.bio is string && data.bio.size() <= 2000 &&
+             data.email is string && data.email.size() <= 100;
+    }
+
+    function isValidProject(data) {
+      return data.title is string && data.title.size() <= 120 &&
+             data.description is string && data.description.size() <= 1000;
+    }
+
+    function isValidSkill(data) {
+      return data.name is string && data.name.size() <= 60 &&
+             data.category is string && data.category.size() <= 60;
+    }
+
+    function isValidMessage(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             data.email is string && data.email.size() > 0 && data.email.size() <= 100 &&
+             data.message is string && data.message.size() > 0 && data.message.size() <= 2000;
+    }
+
+    match /profiles/{profileId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidProfile(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidProject(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /skills/{skillId} {
+      allow read: if true;
+      allow create, update: if isAdmin() && isValidSkill(incoming());
+      allow delete: if isAdmin();
+    }
+
+    match /messages/{messageId} {
+      allow create: if isValidMessage(incoming());
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow read: if isSignedIn() && (request.auth.uid == adminId || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
