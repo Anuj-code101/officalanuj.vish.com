@@ -163,9 +163,25 @@ export const Hero: React.FC<HeroProps> = ({ profile }) => {
                   <div className="text-slate-400 pt-1">
                     <span className="text-purple-400">$</span> git status
                   </div>
-                  <div className="flex items-center gap-2 text-emerald-400 text-[10px] sm:text-[11px] pl-2 sm:pl-3 truncate">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
-                    <span className="truncate">Active project: Digital Seva Hub (Live)</span>
+                  <div className="space-y-1.5 pl-2 sm:pl-3 text-[10px] sm:text-[11px]">
+                    <a
+                      href="https://anuj-code101.github.io/Digital-Seva-Hub/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
+                      <span className="truncate">Active project: Digital Seva Hub (Live)</span>
+                    </a>
+                    <a
+                      href="https://anuj-code101.github.io/UP-Digital-Seva-Portal/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors"
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping shrink-0" />
+                      <span className="truncate">Active project: UP Digital Seva Portal (Live)</span>
+                    </a>
                   </div>
 
                   {/* Quick Tech Badges */}

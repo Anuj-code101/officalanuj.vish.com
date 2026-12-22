@@ -15,14 +15,35 @@ import { DEFAULT_PROFILE, DEFAULT_PROJECTS, DEFAULT_SKILLS } from '../data/defau
 const PROFILE_DOC = 'main';
 const LOCAL_STORAGE_KEY = 'anuj_portfolio_local_data_v1';
 
+function migrateProjects(items: ProjectData[]): ProjectData[] {
+  const upPortal = DEFAULT_PROJECTS.find((p) => p.id === 'proj-up-digital-seva-portal');
+  if (!upPortal) return items;
+  return items.map((p) =>
+    p.id === 'proj-coming-soon-1' || (p.title === 'More Projects Coming Soon' && !p.liveUrl)
+      ? upPortal
+      : p
+  );
+}
+
 // Local storage backup helper
 function getLocalFallback() {
   try {
     const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      let changed = false;
       if (parsed.profile && parsed.profile.avatarUrl !== DEFAULT_PROFILE.avatarUrl) {
         parsed.profile.avatarUrl = DEFAULT_PROFILE.avatarUrl;
+        changed = true;
+      }
+      if (Array.isArray(parsed.projects)) {
+        const migrated = migrateProjects(parsed.projects);
+        if (migrated.some((p, i) => p !== parsed.projects[i])) {
+          parsed.projects = migrated;
+          changed = true;
+        }
+      }
+      if (changed) {
         localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(parsed));
       }
       return parsed;
@@ -59,8 +80,14 @@ export function subscribeProfile(onData: (data: ProfileData) => void): () => voi
     (snapshot) => {
       if (snapshot.exists()) {
         const data = snapshot.data() as ProfileData;
-        saveLocalFallback({ profile: data });
-        onData({ ...DEFAULT_PROFILE, ...data, id: snapshot.id });
+        const merged = {
+          ...DEFAULT_PROFILE,
+          ...data,
+          avatarUrl: DEFAULT_PROFILE.avatarUrl,
+          id: snapshot.id,
+        };
+        saveLocalFallback({ profile: merged });
+        onData(merged);
       } else {
         const local = getLocalFallback();
         onData(local.profile || DEFAULT_PROFILE);
@@ -88,10 +115,12 @@ export function subscribeProjects(onData: (data: ProjectData[]) => void): () => 
     q,
     (snapshot) => {
       if (!snapshot.empty) {
-        const items = snapshot.docs.map((d) => ({
-          ...d.data(),
-          id: d.id,
-        })) as ProjectData[];
+        const items = migrateProjects(
+          snapshot.docs.map((d) => ({
+            ...d.data(),
+            id: d.id,
+          })) as ProjectData[]
+        );
         saveLocalFallback({ projects: items });
         onData(items);
       } else {
